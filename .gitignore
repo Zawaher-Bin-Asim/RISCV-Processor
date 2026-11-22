@@ -1,0 +1,11 @@
+obj_dir/
+*.vcd
+*.fst
+*.wdb
+*.jou
+*.log
+xsim.dir/
+.Xil/
+*.pb
+__pycache__/
+build/
