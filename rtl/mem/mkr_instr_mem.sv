@@ -4,7 +4,9 @@
 
 module mkr_instr_mem
     import mkr_pkg::*;
-(
+#(
+    parameter string INIT_FILE = ""
+) (
 input logic [width-1:0]addr,
 output logic [width-1 : 0]instruction
 );
@@ -12,7 +14,14 @@ output logic [width-1 : 0]instruction
 logic [width-1:0]inst_mem[depth-1:0];
 
 initial begin
-    $readmemh("/home/zawaher-bin-asim/RISCV_UART/riscv_uart.srcs/sources_1/new/main.txt",inst_mem);
+    if (INIT_FILE != "") $readmemh(INIT_FILE, inst_mem);
+`ifndef SYNTHESIS
+        // simulation override: +MKR_IMEM_INIT=<file>
+        begin
+            string f;
+            if ($value$plusargs("MKR_IMEM_INIT=%s", f)) $readmemh(f, inst_mem);
+        end
+`endif
    
  end
  

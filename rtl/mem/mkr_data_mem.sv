@@ -1,6 +1,8 @@
 module mkr_data_mem
     import mkr_pkg::*;
-(
+#(
+    parameter string INIT_FILE = ""
+) (
 input logic [width-1:0]addr,data_in,
 input logic clk ,rd_en,wr_en,
 input logic [2:0]func3,
@@ -13,7 +15,14 @@ logic [15:0] hw_data;
 logic [7:0] b_data;
 
 initial begin
-         $readmemh("/home/zawaher-bin-asim/RISCV_UART/riscv_uart.srcs/sources_1/new/memory.mem",memory);
+         if (INIT_FILE != "") $readmemh(INIT_FILE, memory);
+`ifndef SYNTHESIS
+        // simulation override: +MKR_DMEM_INIT=<file>
+        begin
+            string f;
+            if ($value$plusargs("MKR_DMEM_INIT=%s", f)) $readmemh(f, memory);
+        end
+`endif
     end
 	
 	always_comb begin
@@ -61,7 +70,13 @@ initial begin
 				end	
 			default : 		memory[addr >> 2] <=   'h0;
 			endcase		
-			$writememh("/home/zawaher-bin-asim/RISCV_UART/riscv_uart.srcs/sources_1/new/memory.mem",memory);
+			`ifndef SYNTHESIS
+            // simulation-only dump: +MKR_DMEM_DUMP=<file>
+            begin
+                string f;
+                if ($value$plusargs("MKR_DMEM_DUMP=%s", f)) $writememh(f, memory);
+            end
+`endif
 		end
 	
 	end
