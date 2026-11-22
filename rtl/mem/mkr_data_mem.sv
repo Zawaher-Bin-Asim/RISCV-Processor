@@ -3,10 +3,10 @@ module mkr_data_mem
 #(
     parameter string INIT_FILE = ""
 ) (
-input logic [width-1:0]addr,data_in,
-input logic clk ,rd_en,wr_en,
-input logic [2:0]func3,
-output logic [width-1:0]mem_out
+input logic [width-1:0]addr_i,data_in_i,
+input logic clk_i ,rd_en_i,wr_en_i,
+input logic [2:0]func3_i,
+output logic [width-1:0]mem_out_o
 );
 
 load_op_e load;
@@ -26,49 +26,49 @@ initial begin
     end
 	
 	always_comb begin
-		if (rd_en == 1'b1) begin
-			case (func3)
+		if (rd_en_i == 1'b1) begin
+			case (func3_i)
 				LB: begin
-					b_data = memory[addr >> 2][7:0]; // Extract byte (lower 8 bits)
-					mem_out = {{24{b_data[7]}},b_data};
+					b_data = memory[addr_i >> 2][7:0]; // Extract byte (lower 8 bits)
+					mem_out_o = {{24{b_data[7]}},b_data};
 				end
 				LBU: begin
-					b_data = memory[addr >> 2][7:0]; // Extract byte (lower 8 bits)
-					mem_out = {24'b0,b_data};
+					b_data = memory[addr_i >> 2][7:0]; // Extract byte (lower 8 bits)
+					mem_out_o = {24'b0,b_data};
 				end
 				LH: begin
-					hw_data = memory[addr >> 2][15:0]; // Extract half-word (lower 16 bits)
-					mem_out = {{16{hw_data[15]}},hw_data};
+					hw_data = memory[addr_i >> 2][15:0]; // Extract half-word (lower 16 bits)
+					mem_out_o = {{16{hw_data[15]}},hw_data};
 				end
 				LHU: begin
-					hw_data = memory[addr >> 2][15:0]; // Extract half-word (lower 16 bits)
-					mem_out = {16'b0,hw_data};
+					hw_data = memory[addr_i >> 2][15:0]; // Extract half-word (lower 16 bits)
+					mem_out_o = {16'b0,hw_data};
 				end
 				LW: begin
-					mem_out = memory[addr >> 2]; // Address shifted by 2 bits to convert byte address to word address
+					mem_out_o = memory[addr_i >> 2]; // Address shifted by 2 bits to convert byte address to word address
 				end
-			default: mem_out = 32'b0;
+			default: mem_out_o = 32'b0;
 				
 			endcase
 		end
 	end
 
 
-    always_ff @(negedge clk) begin
-		if (wr_en == 1'b1) begin
-			case (func3)
+    always_ff @(negedge clk_i) begin
+		if (wr_en_i == 1'b1) begin
+			case (func3_i)
 				SW: begin
-					memory[addr >> 2] <=   data_in;
+					memory[addr_i >> 2] <=   data_in_i;
 
 
 				end
 				SH: begin
-					memory[addr >> 2] <=   data_in[15:0];
+					memory[addr_i >> 2] <=   data_in_i[15:0];
 				end
 				SB: begin
-					memory[addr >> 2] <=   data_in[7:0];
+					memory[addr_i >> 2] <=   data_in_i[7:0];
 				end	
-			default : 		memory[addr >> 2] <=   'h0;
+			default : 		memory[addr_i >> 2] <=   'h0;
 			endcase		
 			`ifndef SYNTHESIS
             // simulation-only dump: +MKR_DMEM_DUMP=<file>

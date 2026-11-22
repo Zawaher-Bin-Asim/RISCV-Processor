@@ -7,8 +7,8 @@ module mkr_instr_mem
 #(
     parameter string INIT_FILE = ""
 ) (
-input logic [width-1:0]addr,
-output logic [width-1 : 0]instruction
+input logic [width-1:0]addr_i,
+output logic [width-1 : 0]instruction_o
 );
 
 logic [width-1:0]inst_mem[depth-1:0];
@@ -25,7 +25,7 @@ initial begin
    
  end
  
- assign instruction = inst_mem[addr[address-1:2]];
+ assign instruction_o = inst_mem[addr_i[address-1:2]];
  
     
 

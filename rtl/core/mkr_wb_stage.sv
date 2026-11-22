@@ -21,17 +21,17 @@
 module mkr_wb_stage
     import mkr_pkg::*;
 (
-input logic [width-1:0]a,b,c,d,
-input logic [1:0]sel,
-output logic [width-1:0]out
+input logic [width-1:0]a_i,b_i,c_i,d_i,
+input logic [1:0]sel_i,
+output logic [width-1:0]out_o
 );
 
 always_comb
-    case(sel)
-        2'b00:out = a;
-        2'b01:out = b;
-        2'b10:out = c;
-        2'b11:out = d;
-    default : out = 'h0;
+    case(sel_i)
+        2'b00:out_o = a_i;
+        2'b01:out_o = b_i;
+        2'b10:out_o = c_i;
+        2'b11:out_o = d_i;
+    default : out_o = 'h0;
     endcase
 endmodule

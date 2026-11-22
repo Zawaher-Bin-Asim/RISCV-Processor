@@ -4,15 +4,15 @@
 
 module mkr_uart_tx_mux
 (
-    input logic         a,b,
-    input logic         sel,
-    output logic        out  
+    input logic         a_i,b_i,
+    input logic         sel_i,
+    output logic        out_o  
 );
 always_comb begin 
-    case (sel)
-        1'b0 : out = a;
-        1'b1 : out = b;
-        default: out = 1'b1;
+    case (sel_i)
+        1'b0 : out_o = a_i;
+        1'b1 : out_o = b_i;
+        default: out_o = 1'b1;
     endcase
 end
 

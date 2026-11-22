@@ -1,11 +1,11 @@
 module mkr_uart_top
 (
-    input logic     clk,reset,tx_start,load,
-    input logic     [7:0]in,
-    input logic     [31:0]tx_baud_divisor,clk_rate,
-    input logic     [1:0]stop_bit,
-    output logic    out,data_transmitted,stop,
-    output logic    [7:0]data_out
+    input logic     clk_i,rst_ni,tx_start_i,load_i,
+    input logic     [7:0]in_i,
+    input logic     [31:0]tx_baud_divisor_i,clk_rate_i,
+    input logic     [1:0]stop_bit_i,
+    output logic    out_o,data_transmitted_o,stop_o,
+    output logic    [7:0]data_out_o
 
 );
 
@@ -19,38 +19,38 @@ logic bit_clr,get_output,take_value,incre_counter;
 
 
 mkr_uart_baud_gen Baud_CLK(
-.clk(clk),.reset(reset),
-.tx_baud_divisor(tx_baud_divisor),.clk_rate(clk_rate),
-.tx_baud_clk(tx_baud_clk),
-.rx_baud_clk(rx_baud_clk)
+.clk_i(clk_i),.rst_ni(rst_ni),
+.tx_baud_divisor_i(tx_baud_divisor_i),.clk_rate_i(clk_rate_i),
+.tx_baud_clk_o(tx_baud_clk),
+.rx_baud_clk_o(rx_baud_clk)
     );
 
 mkr_uart_tx_ctrl TX_CONTROLLER(
-          .clk(tx_baud_clk) ,.reset(reset),.tx_start(tx_start),.load(load),.data_transmitted(data_transmitted),   //inputs
-           .tx_enable(tx_enable),.load_en(load_en),.tx_sel(tx_sel)       //outputs
+          .clk_i(tx_baud_clk) ,.rst_ni(rst_ni),.tx_start_i(tx_start_i),.load_i(load_i),.data_transmitted_i(data_transmitted_o),   //inputs
+           .tx_enable_o(tx_enable),.load_en_o(load_en),.tx_sel_o(tx_sel)       //outputs
 );
 
 
 mkr_uart_tx_dp TX_DATAPATH(
-        .clk(tx_baud_clk),.reset(reset),.load_en(load_en),.tx_enable(tx_enable),.tx_sel(tx_sel), //input
-        .in(in),.stop_bit(stop_bit),   //input
-        .out(out),.data_transmitted(data_transmitted)//output
+        .clk_i(tx_baud_clk),.rst_ni(rst_ni),.load_en_i(load_en),.tx_enable_i(tx_enable),.tx_sel_i(tx_sel), //input
+        .in_i(in_i),.stop_bit_i(stop_bit_i),   //input
+        .out_o(out_o),.data_transmitted_o(data_transmitted_o)//output
 
 );
 
 
 mkr_uart_rx_ctrl RX_CONTROLLER(
-                        .clk(rx_baud_clk),.reset(reset),
-                        .get_value(get_value),.data_received(data_received),.start_bit(start_bit),.stop(stop),
-                        .bit_clr(bit_clr),.get_output(get_output),.take_value(take_value),.incre_counter(incre_counter)
+                        .clk_i(rx_baud_clk),.rst_ni(rst_ni),
+                        .get_value_i(get_value),.data_received_i(data_received),.start_bit_i(start_bit),.stop_i(stop_o),
+                        .bit_clr_o(bit_clr),.get_output_o(get_output),.take_value_o(take_value),.incre_counter_o(incre_counter)
 );
 
 mkr_uart_rx_dp RX_DATAPATH(
-                    .clk(rx_baud_clk),.reset(reset),
-                    .in(out),.stop_bit(stop_bit),
-                    .bit_clr(bit_clr),.get_output(get_output),.take_value(take_value),.incre_counter(incre_counter),
-                    .data_out(data_out),
-                    .stop(stop),.start_bit(start_bit),.data_received(data_received),.get_value(get_value)
+                    .clk_i(rx_baud_clk),.rst_ni(rst_ni),
+                    .in_i(out_o),.stop_bit_i(stop_bit_i),
+                    .bit_clr_i(bit_clr),.get_output_i(get_output),.take_value_i(take_value),.incre_counter_i(incre_counter),
+                    .data_out_o(data_out_o),
+                    .stop_o(stop_o),.start_bit_o(start_bit),.data_received_o(data_received),.get_value_o(get_value)
 
 );
 

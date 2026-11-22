@@ -29,8 +29,8 @@ module tb_mkr_core();
 	logic uart_out;
 	logic transmission_interrupt,receiving_interrupt;
 	
-	mkr_core PIP(.clk(clk),.clk_rate(clk_rate),.reset(reset),.enable_f(enable_f),.enable_pc(enable_pc),.alu_out(alu_out),
-	            .fetch_instruction(fetch_instruction),.uart_out(uart_out),.receiving_interrupt(receiving_interrupt),.transmission_interrupt(transmission_interrupt));
+	mkr_core PIP(.clk_i(clk),.clk_rate_i(clk_rate),.rst_ni(reset),.enable_f_i(enable_f),.enable_pc_i(enable_pc),.alu_out_o(alu_out),
+	            .fetch_instruction_o(fetch_instruction),.uart_out_o(uart_out),.receiving_interrupt_o(receiving_interrupt),.transmission_interrupt_o(transmission_interrupt));
 	initial begin
 		clk = 1;
 		forever #5 clk = ~clk;

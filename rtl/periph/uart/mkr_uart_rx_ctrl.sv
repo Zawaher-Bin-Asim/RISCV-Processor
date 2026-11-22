@@ -20,15 +20,15 @@
 
 module mkr_uart_rx_ctrl
 (
-    input logic         clk,reset,
-    input logic         get_value,data_received,start_bit,stop,
-    output logic        bit_clr,get_output,take_value,incre_counter
+    input logic         clk_i,rst_ni,
+    input logic         get_value_i,data_received_i,start_bit_i,stop_i,
+    output logic        bit_clr_o,get_output_o,take_value_o,incre_counter_o
 );
 logic   [1:0]c_state,n_state;
 parameter  S0 = 2'b00, S1 = 2'b01, S2 = 2'b10, S3 = 2'b11;
 
-always_ff @( posedge clk or negedge reset ) begin 
-    if (!reset)begin
+always_ff @( posedge clk_i or negedge rst_ni ) begin 
+    if (!rst_ni)begin
         c_state <= S0;
     end
     else begin
@@ -38,14 +38,14 @@ always_ff @( posedge clk or negedge reset ) begin
 end
 always_comb begin
     case (c_state)  
-        S0  : begin if (start_bit) n_state =  S1;
+        S0  : begin if (start_bit_i) n_state =  S1;
                     else  n_state = S0; end
-        S1  : begin if (get_value) n_state = S2;
-                    else if (data_received)   n_state = S3; 
+        S1  : begin if (get_value_i) n_state = S2;
+                    else if (data_received_i)   n_state = S3; 
                     else n_state = S1 ;end
-        S2  : begin if (data_received) n_state = S3;
+        S2  : begin if (data_received_i) n_state = S3;
                     else     n_state =  S1;end
-        S3  : begin if (stop) n_state = S0;
+        S3  : begin if (stop_i) n_state = S0;
                     else     n_state =  S3;end
                              
         default :     n_state = S0;
@@ -55,42 +55,42 @@ end
 always_comb begin 
     case (c_state)
        S0 : begin
-            bit_clr       = 1'b1;
-            get_output    = 1'b0;
-            take_value    = 1'b0;
-            incre_counter = 1'b0;
+            bit_clr_o       = 1'b1;
+            get_output_o    = 1'b0;
+            take_value_o    = 1'b0;
+            incre_counter_o = 1'b0;
        end 
        S1  : begin
 
-            bit_clr       = 1'b0;
-            get_output    = 1'b0;
-            take_value    = 1'b0;
-            incre_counter = 1'b0;                 
+            bit_clr_o       = 1'b0;
+            get_output_o    = 1'b0;
+            take_value_o    = 1'b0;
+            incre_counter_o = 1'b0;                 
        
        end
        S2  : begin
 
-            bit_clr       = 1'b0;
-            get_output    = 1'b0;
-            take_value    = 1'b1;
-            incre_counter = 1'b1;
+            bit_clr_o       = 1'b0;
+            get_output_o    = 1'b0;
+            take_value_o    = 1'b1;
+            incre_counter_o = 1'b1;
 
        end
        S3  : begin
 
-            bit_clr       = 1'b1;
-            get_output    = 1'b1;
-            take_value    = 1'b0;
-            incre_counter = 1'b0;
+            bit_clr_o       = 1'b1;
+            get_output_o    = 1'b1;
+            take_value_o    = 1'b0;
+            incre_counter_o = 1'b0;
 
        end
 
 
         default: begin
-            bit_clr       = 1'b1;
-            get_output    = 1'b0;
-            take_value    = 1'b0;
-            incre_counter = 1'b0;
+            bit_clr_o       = 1'b1;
+            get_output_o    = 1'b0;
+            take_value_o    = 1'b0;
+            incre_counter_o = 1'b0;
 
         end
     endcase

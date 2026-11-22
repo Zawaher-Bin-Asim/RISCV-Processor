@@ -21,11 +21,11 @@
 module mkr_control_unit
     import mkr_pkg::*;
 (
-    input logic clk,reset,
-    input logic [width-1:0] instruction,
-    output logic [width_alu-1:0] alu_op,
-    output logic reg_wr,reg_wr_e,reg_wr_m ,wr_en,rd_en,rs1_sel,rs2_sel,csr_reg_wr,csr_reg_rd,is_mret,
-    output logic [1:0]wb_sel
+    input logic clk_i,rst_ni,
+    input logic [width-1:0] instruction_i,
+    output logic [width_alu-1:0] alu_op_o,
+    output logic reg_wr_o,reg_wr_e_o,reg_wr_m_o ,wr_en_o,rd_en_o,rs1_sel_o,rs2_sel_o,csr_reg_wr_o,csr_reg_rd_o,is_mret_o,
+    output logic [1:0]wb_sel_o
 );
 
     type_opcode_e operationcode;
@@ -59,9 +59,9 @@ module mkr_control_unit
 
     always_comb begin
         // Extract opcode and funct fields from instruction
-        opcode = instruction[6:0];
-        func7 = instruction[31:25];
-        func3 = instruction[14:12];
+        opcode = instruction_i[6:0];
+        func7 = instruction_i[31:25];
+        func3 = instruction_i[14:12];
 
         // Decode ALU operation based on opcode and funct fields
         case (opcode)
@@ -280,9 +280,9 @@ module mkr_control_unit
 //PIPELINED Registers    (They are given names in a sense  that those registers comes after that stage )
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    always @(posedge clk or negedge reset)begin       //DECODE REGISTER
+    always @(posedge clk_i or negedge rst_ni)begin       //DECODE REGISTER
 
-            if (!reset)begin
+            if (!rst_ni)begin
                 rd_en_d_reg  <= 1'b0;
                 wr_en_d_reg  <= 1'b0;
                 wb_sel_d_reg <= 2'b01;
@@ -310,12 +310,12 @@ module mkr_control_unit
                 
         end
         
-        always @(posedge clk or negedge reset) begin       //EXECUTE REGISTER
-            if(!reset)begin 
+        always @(posedge clk_i or negedge rst_ni) begin       //EXECUTE REGISTER
+            if(!rst_ni)begin 
                 rd_en_e  <= 1'b0;
                 wr_en_e  <= 1'b0;
                 wb_sel_e <= 2'b01;
-                reg_wr_e <= 1'b1;
+                reg_wr_e_o <= 1'b1;
                 csr_reg_rd_e <= 1'b0;
                 csr_reg_wr_e <= 1'b0;
                 is_mret_e    <= 1'b0;
@@ -325,7 +325,7 @@ module mkr_control_unit
                 rd_en_e  <= rd_en_d_reg;
                 wr_en_e  <= wr_en_d_reg;
                 wb_sel_e <= wb_sel_d_reg;
-                reg_wr_e <= reg_wr_d_reg;
+                reg_wr_e_o <= reg_wr_d_reg;
                 csr_reg_rd_e <= csr_reg_rd_d;
                 csr_reg_wr_e <= csr_reg_wr_d;
                 is_mret_e    <= is_mret_d;
@@ -335,31 +335,31 @@ module mkr_control_unit
         end
 
 
-        always @(posedge clk or negedge reset) begin      //MEMORY REGISTER
-            if (!reset) begin
+        always @(posedge clk_i or negedge rst_ni) begin      //MEMORY REGISTER
+            if (!rst_ni) begin
                 wb_sel_m <= 2'b01;
-                reg_wr_m <= 1'b1;
+                reg_wr_m_o <= 1'b1;
 
             end
             else begin
                 wb_sel_m <= wb_sel_e;
-                reg_wr_m <= reg_wr_e;
+                reg_wr_m_o <= reg_wr_e_o;
 
             end                    
         end  
 
 ////////////ASSIGNING TO OUTPUT///////////////////////////////////////////////////////////////
 
-    assign    rd_en = rd_en_e;
-    assign    wr_en = wr_en_e;
-    assign    wb_sel = wb_sel_m;
-    assign    reg_wr = reg_wr_m;
-    assign    rs1_sel = rs1_sel_d_reg;
-    assign    rs2_sel = rs2_sel_d_reg;
-    assign    alu_op = alu_op_d_reg;
-    assign    csr_reg_wr = csr_reg_wr_e;
-    assign    csr_reg_rd = csr_reg_wr_e;
-    assign    is_mret    = is_mret_e;
+    assign    rd_en_o = rd_en_e;
+    assign    wr_en_o = wr_en_e;
+    assign    wb_sel_o = wb_sel_m;
+    assign    reg_wr_o = reg_wr_m_o;
+    assign    rs1_sel_o = rs1_sel_d_reg;
+    assign    rs2_sel_o = rs2_sel_d_reg;
+    assign    alu_op_o = alu_op_d_reg;
+    assign    csr_reg_wr_o = csr_reg_wr_e;
+    assign    csr_reg_rd_o = csr_reg_wr_e;
+    assign    is_mret_o    = is_mret_e;
 /////////////////////////////////////////////////////////////////////////////////////////////
 
 

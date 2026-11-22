@@ -4,15 +4,15 @@
 module mkr_mux2
     import mkr_pkg::*;
 (
-input logic [width -1 :0]a,b,
-input logic sel,
-output logic [width-1:0]out
+input logic [width -1 :0]a_i,b_i,
+input logic sel_i,
+output logic [width-1:0]out_o
 );
-always @(a,b,sel)begin
-  case(sel)
-    1'b0 :  out = a ;
-    1'b1 :  out = b ;
-    default : out = 'h0;
+always @(a_i,b_i,sel_i)begin
+  case(sel_i)
+    1'b0 :  out_o = a_i ;
+    1'b1 :  out_o = b_i ;
+    default : out_o = 'h0;
     endcase      
 
 end
