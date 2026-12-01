@@ -1,6 +1,7 @@
 m255
 K4
 z2
+!s11f vlog 2020.1 2020.02, Feb 28 2020
 13
 !s112 1.1
 !i10d 8192
@@ -11,107 +12,107 @@ Z0 d/home/zawaher-bin-asim/Documents/RISCV-Processor
 vmkr_alu
 Z1 DXx6 sv_std 3 std 0 22 VYECXdT12H8WgbUP_5Y6:3
 Z2 DXx4 work 7 mkr_pkg 0 22 A]KKFJCTYHERb8NPBPVz:0
-Z3 !s110 1795799381
+Z3 !s110 1796107936
 !i10b 1
-!s100 36iKPaaG3hz9@[FkCo6^B0
+!s100 6ZJWJ?MGC]JiGZWm_hEhd1
 Z4 !s11b Dg1SIo80bB@j0V0VzS_@n1
-IkQBVQ;<D24NH_ID;mNc;V2
+I:IM0hCDW5QdSF0eU2_:;M3
 Z5 VDg1SIo80bB@j0V0VzS_@n1
 S1
 R0
-Z6 w1795363663
+w1796068156
 8rtl/core/mkr_alu.sv
 Frtl/core/mkr_alu.sv
-!i122 2
-L0 1 28
-Z7 OV;L;2020.1;71
+!i122 6
+L0 37 43
+Z6 OV;L;2020.1;71
 r1
 !s85 0
 31
-Z8 !s108 1795799381.000000
-Z9 !s107 dv/tb/tb_mkr_core.sv|rtl/periph/uart/mkr_uart_tx_mux.sv|rtl/periph/uart/mkr_uart_tx_dp.sv|rtl/periph/uart/mkr_uart_tx_ctrl.sv|rtl/periph/uart/mkr_uart_tx_counter.sv|rtl/periph/uart/mkr_uart_top.sv|rtl/periph/uart/mkr_uart_sipo.sv|rtl/periph/uart/mkr_uart_sample_counter.sv|rtl/periph/uart/mkr_uart_rx_dp.sv|rtl/periph/uart/mkr_uart_rx_ctrl.sv|rtl/periph/uart/mkr_uart_regs.sv|rtl/periph/uart/mkr_uart_piso.sv|rtl/periph/uart/mkr_uart_bit_counter.sv|rtl/periph/uart/mkr_uart_baud_gen.sv|rtl/mem/mkr_instr_mem.sv|rtl/mem/mkr_data_mem.sv|rtl/core/mkr_wb_stage.sv|rtl/core/mkr_regfile.sv|rtl/core/mkr_pc_reg.sv|rtl/core/mkr_mux2.sv|rtl/core/mkr_lsu.sv|rtl/core/mkr_imm_gen.sv|rtl/core/mkr_if_stage.sv|rtl/core/mkr_id_stage.sv|rtl/core/mkr_hazard_unit.sv|rtl/core/mkr_forwarding_mux.sv|rtl/core/mkr_ex_stage.sv|rtl/core/mkr_datapath.sv|rtl/core/mkr_csr_regfile.sv|rtl/core/mkr_core.sv|rtl/core/mkr_control_unit.sv|rtl/core/mkr_branch_comp.sv|rtl/core/mkr_alu.sv|rtl/pkg/mkr_pipe_pkg.sv|rtl/pkg/mkr_uart_pkg.sv|rtl/pkg/mkr_csr_pkg.sv|rtl/pkg/mkr_pkg.sv|
-Z10 !s90 -work|work|-sv|-lint|-pedanticerrors|rtl/pkg/mkr_pkg.sv|rtl/pkg/mkr_csr_pkg.sv|rtl/pkg/mkr_uart_pkg.sv|rtl/pkg/mkr_pipe_pkg.sv|rtl/core/mkr_alu.sv|rtl/core/mkr_branch_comp.sv|rtl/core/mkr_control_unit.sv|rtl/core/mkr_core.sv|rtl/core/mkr_csr_regfile.sv|rtl/core/mkr_datapath.sv|rtl/core/mkr_ex_stage.sv|rtl/core/mkr_forwarding_mux.sv|rtl/core/mkr_hazard_unit.sv|rtl/core/mkr_id_stage.sv|rtl/core/mkr_if_stage.sv|rtl/core/mkr_imm_gen.sv|rtl/core/mkr_lsu.sv|rtl/core/mkr_mux2.sv|rtl/core/mkr_pc_reg.sv|rtl/core/mkr_regfile.sv|rtl/core/mkr_wb_stage.sv|rtl/mem/mkr_data_mem.sv|rtl/mem/mkr_instr_mem.sv|rtl/periph/uart/mkr_uart_baud_gen.sv|rtl/periph/uart/mkr_uart_bit_counter.sv|rtl/periph/uart/mkr_uart_piso.sv|rtl/periph/uart/mkr_uart_regs.sv|rtl/periph/uart/mkr_uart_rx_ctrl.sv|rtl/periph/uart/mkr_uart_rx_dp.sv|rtl/periph/uart/mkr_uart_sample_counter.sv|rtl/periph/uart/mkr_uart_sipo.sv|rtl/periph/uart/mkr_uart_top.sv|rtl/periph/uart/mkr_uart_tx_counter.sv|rtl/periph/uart/mkr_uart_tx_ctrl.sv|rtl/periph/uart/mkr_uart_tx_dp.sv|rtl/periph/uart/mkr_uart_tx_mux.sv|dv/tb/tb_mkr_core.sv|
+Z7 !s108 1796107935.000000
+!s107 dv/tb/tb_mkr_core.sv|rtl/mem/mkr_instr_mem.sv|rtl/mem/mkr_data_mem.sv|rtl/core/mkr_wb_stage.sv|rtl/core/mkr_regfile.sv|rtl/core/mkr_lsu.sv|rtl/core/mkr_imm_gen.sv|rtl/core/mkr_if_stage.sv|rtl/core/mkr_id_stage.sv|rtl/core/mkr_hazard_unit.sv|rtl/core/mkr_forwarding_mux.sv|rtl/core/mkr_ex_stage.sv|rtl/core/mkr_datapath.sv|rtl/core/mkr_csr_regfile.sv|rtl/core/mkr_core.sv|rtl/core/mkr_control_unit.sv|rtl/core/mkr_branch_comp.sv|rtl/core/mkr_alu.sv|rtl/pkg/mkr_pipe_pkg.sv|rtl/pkg/mkr_csr_pkg.sv|rtl/pkg/mkr_pkg.sv|
+Z8 !s90 -work|work|-sv|-lint|-pedanticerrors|rtl/pkg/mkr_pkg.sv|rtl/pkg/mkr_csr_pkg.sv|rtl/pkg/mkr_pipe_pkg.sv|rtl/core/mkr_alu.sv|rtl/core/mkr_branch_comp.sv|rtl/core/mkr_control_unit.sv|rtl/core/mkr_core.sv|rtl/core/mkr_csr_regfile.sv|rtl/core/mkr_datapath.sv|rtl/core/mkr_ex_stage.sv|rtl/core/mkr_forwarding_mux.sv|rtl/core/mkr_hazard_unit.sv|rtl/core/mkr_id_stage.sv|rtl/core/mkr_if_stage.sv|rtl/core/mkr_imm_gen.sv|rtl/core/mkr_lsu.sv|rtl/core/mkr_regfile.sv|rtl/core/mkr_wb_stage.sv|rtl/mem/mkr_data_mem.sv|rtl/mem/mkr_instr_mem.sv|dv/tb/tb_mkr_core.sv|
 !i113 1
-Z11 o-work work -sv -lint -pedanticerrors
-Z12 tCvgOpt 0
+Z9 o-work work -sv -lint -pedanticerrors
+Z10 tCvgOpt 0
 vmkr_branch_comp
 R1
 R2
 R3
 !i10b 1
-!s100 cWLEzl8K6DQHYdH^AVlm31
+!s100 Gm5D:R<gz:5CLg=XOQB352
 R4
-IWY2KIOJ>hb=[mIeVH5a0W2
+I:aRHGZenma46m0FNAjcYa1
 R5
 S1
 R0
-R6
+w1796107928
 8rtl/core/mkr_branch_comp.sv
 Frtl/core/mkr_branch_comp.sv
-!i122 2
-L0 1 44
-R7
+!i122 6
+L0 39 137
+R6
 r1
 !s85 0
 31
+R7
+Z11 !s107 dv/tb/tb_mkr_core.sv|rtl/mem/mkr_instr_mem.sv|rtl/mem/mkr_data_mem.sv|rtl/core/mkr_wb_stage.sv|rtl/core/mkr_regfile.sv|rtl/core/mkr_lsu.sv|rtl/core/mkr_imm_gen.sv|rtl/core/mkr_if_stage.sv|rtl/core/mkr_id_stage.sv|rtl/core/mkr_hazard_unit.sv|rtl/core/mkr_forwarding_mux.sv|rtl/core/mkr_ex_stage.sv|rtl/core/mkr_datapath.sv|rtl/core/mkr_csr_regfile.sv|rtl/core/mkr_core.sv|rtl/core/mkr_control_unit.sv|rtl/core/mkr_branch_comp.sv|rtl/core/mkr_alu.sv|rtl/pkg/mkr_pipe_pkg.sv|rtl/pkg/mkr_csr_pkg.sv|rtl/pkg/mkr_pkg.sv|
 R8
+!i113 1
 R9
 R10
-!i113 1
-R11
-R12
 vmkr_control_unit
 R1
 R2
 R3
 !i10b 1
-!s100 472M05o:J^bkXhTcXHQh41
+!s100 aXV2oImZBC;NogoVPlPmZ2
 R4
-IOcbWbIf1?<lTfAVUoSG212
+I:EbP>zAlQ2CA4;[ahVgE@2
 R5
 S1
 R0
-R6
+w1796068168
 8rtl/core/mkr_control_unit.sv
 Frtl/core/mkr_control_unit.sv
-!i122 2
-L0 21 348
-R7
+!i122 6
+L0 39 374
+R6
 r1
 !s85 0
 31
+R7
+R11
 R8
+!i113 1
 R9
 R10
-!i113 1
-R11
-R12
 vmkr_core
 R1
 R2
 R3
 !i10b 1
-!s100 lmN7JJXiR;l7cmil_YWPX1
+!s100 iWoC`mbok?fobD?M6ZFQm3
 R4
-I_9`^H43JMk@90k_=0KXCk2
+I6f`Z<zGc2<QONQ<L;gL6I0
 R5
 S1
 R0
-R6
+w1796068380
 8rtl/core/mkr_core.sv
 Frtl/core/mkr_core.sv
-!i122 2
-L0 21 82
-R7
+!i122 6
+L0 42 138
+R6
 r1
 !s85 0
 31
+R7
+R11
 R8
+!i113 1
 R9
 R10
-!i113 1
-R11
-R12
 Xmkr_csr_pkg
 R1
 R3
@@ -122,362 +123,309 @@ IkbK^?GSIlzELZ8K>Feifh2
 VkbK^?GSIlzELZ8K>Feifh2
 S1
 R0
-Z13 w1795361143
+Z12 w1795361143
 8rtl/pkg/mkr_csr_pkg.sv
 Frtl/pkg/mkr_csr_pkg.sv
-!i122 2
-Z14 L0 2 0
-R7
+!i122 6
+Z13 L0 2 0
+R6
 r1
 !s85 0
 31
+R7
+R11
 R8
+!i113 1
 R9
 R10
-!i113 1
-R11
-R12
 vmkr_csr_regfile
 R1
 R2
 DXx4 work 11 mkr_csr_pkg 0 22 kbK^?GSIlzELZ8K>Feifh2
 R3
 !i10b 1
-!s100 UkKYi5^o7l@D@CN6c3?d^1
+!s100 39<NXiIn89TB4UoPB>B8;2
 R4
-IHLcMe91?nm7VDhSXHKR?l2
+I:T7iW7Zadkf7mCNFh6;5W2
 R5
 S1
 R0
-R6
+w1796068184
 8rtl/core/mkr_csr_regfile.sv
 Frtl/core/mkr_csr_regfile.sv
-!i122 2
-L0 21 237
-R7
+!i122 6
+L0 40 259
+R6
 r1
 !s85 0
 31
+R7
+R11
 R8
+!i113 1
 R9
 R10
-!i113 1
-R11
-R12
 vmkr_data_mem
 R1
 R2
-Z15 !s110 1795799382
+R3
 !i10b 1
-!s100 TzQo]kkE88mAWk2kWL@Ta2
+!s100 _27;@NWgJEo[FdFVUVX^f1
 R4
-I<CVWVVX8YcGFaUmI]b1Wg0
+IAm6S?bG>^E6>2=1UbRDX41
 R5
 S1
 R0
-R6
+w1796068299
 8rtl/mem/mkr_data_mem.sv
 Frtl/mem/mkr_data_mem.sv
-!i122 2
-L0 1 86
-R7
+!i122 6
+L0 41 186
+R6
 r1
 !s85 0
 31
+R7
+R11
 R8
+!i113 1
 R9
 R10
-!i113 1
-R11
-R12
 vmkr_datapath
 R1
 R2
-DXx4 work 12 mkr_uart_pkg 0 22 ]=0=KFLg:lBQJBIgQQLYB0
 DXx4 work 12 mkr_pipe_pkg 0 22 8iJG20R:VOFBlnjgIzz_31
 R3
 !i10b 1
-!s100 i1g:W[?YVE0MJ2WZNklE?0
+!s100 ^VmW9@hgOeYaM488QgHUb2
 R4
-I80IJ`6?_f5n74I71Qfzen0
+I2g5l9Mf[B^gF9ejoNPl5M1
 R5
 S1
 R0
-R6
+w1796107808
 8rtl/core/mkr_datapath.sv
 Frtl/core/mkr_datapath.sv
-!i122 2
-L0 1 274
-R7
+!i122 6
+L0 42 376
+R6
 r1
 !s85 0
 31
+R7
+R11
 R8
+!i113 1
 R9
 R10
-!i113 1
-R11
-R12
 vmkr_ex_stage
 R1
 R2
 R3
 !i10b 1
-!s100 E0Aec>h0=D42CYk@]8YcQ3
+!s100 SkSM1`P[JNJY[2NELVcT]1
 R4
-IZAHOkY?Y]UNQRFz095_K]0
+I_]iLa<PZ`I?XnPC^`A0iE0
 R5
 S1
 R0
-R6
+w1796068206
 8rtl/core/mkr_ex_stage.sv
 Frtl/core/mkr_ex_stage.sv
-!i122 2
-L0 1 23
-R7
+!i122 6
+L0 36 66
+R6
 r1
 !s85 0
 31
+R7
+R11
 R8
+!i113 1
 R9
 R10
-!i113 1
-R11
-R12
 vmkr_forwarding_mux
 R1
 R2
 R3
 !i10b 1
-!s100 ^=F]DPlB;lMj:nDUL3HG<1
+!s100 gdJbR=;meLnM1BoAJVPA?1
 R4
-ID6BD`[>>_o:D4UDf>W00i3
+I9@1^MmDkLAffDZfRn^QS03
 R5
 S1
 R0
-R6
+w1796068219
 8rtl/core/mkr_forwarding_mux.sv
 Frtl/core/mkr_forwarding_mux.sv
-!i122 2
-L0 1 20
-R7
+!i122 6
+L0 33 20
+R6
 r1
 !s85 0
 31
+R7
+R11
 R8
+!i113 1
 R9
 R10
-!i113 1
-R11
-R12
 vmkr_hazard_unit
 R1
 R2
 R3
 !i10b 1
-!s100 [4iFon0`:LX5Yz3i]KTZz0
+!s100 ReMICG6I8:nRB>?ILF]oL2
 R4
-ISX>IXgmF8Kl;QQO4B3h223
+IbZFJ2lRW[;5>LUzDRU9^:2
 R5
 S1
 R0
-R6
+w1796107862
 8rtl/core/mkr_hazard_unit.sv
 Frtl/core/mkr_hazard_unit.sv
-!i122 2
-L0 1 80
-R7
+!i122 6
+L0 34 204
+R6
 r1
 !s85 0
 31
+R7
+R11
 R8
+!i113 1
 R9
 R10
-!i113 1
-R11
-R12
 vmkr_id_stage
 R1
 R2
-R15
+R3
 !i10b 1
-!s100 2D<4S_OfAmWM]8kbIbh333
+!s100 b16VDnSemT5MEQe3PX8Kf3
 R4
-IS9MXB39a7@j5?z`QMK5b]0
+I0:=aJK57Kj2UjcnVV9P8P2
 R5
 S1
 R0
-R6
+w1796068247
 8rtl/core/mkr_id_stage.sv
 Frtl/core/mkr_id_stage.sv
-!i122 2
-L0 1 16
-R7
+!i122 6
+L0 36 63
+R6
 r1
 !s85 0
 31
+R7
+R11
 R8
+!i113 1
 R9
 R10
-!i113 1
-R11
-R12
 vmkr_if_stage
 R1
 R2
-R15
+R3
 !i10b 1
-!s100 9nSYN8VNOJg4E9PGQi2Hd2
+!s100 mca;5z`U@cPo;ebcEQze:0
 R4
-IaYMD?L1>[=YUoNIXdm>Yg3
+I5i<N^>AR:@G]i@VdoO``>0
 R5
 S1
 R0
-R6
+w1796068255
 8rtl/core/mkr_if_stage.sv
 Frtl/core/mkr_if_stage.sv
-!i122 2
-L0 1 22
-R7
+!i122 6
+L0 39 93
+R6
 r1
 !s85 0
 31
+R7
+R11
 R8
+!i113 1
 R9
 R10
-!i113 1
-R11
-R12
 vmkr_imm_gen
 R1
 R2
-R15
+R3
 !i10b 1
-!s100 3ZI:1>gEhN8ibU77LMc5i1
+!s100 =T=nglmW^EHm[^1LXOQ=52
 R4
-I<9f<Yz>64hJmj2?iE:l4H3
+I6JUZH5iIV2E<k^H`=RbVV1
 R5
 S1
 R0
-R6
+w1796055356
 8rtl/core/mkr_imm_gen.sv
 Frtl/core/mkr_imm_gen.sv
-!i122 2
-L0 3 47
-R7
+!i122 6
+L0 41 208
+R6
 r1
 !s85 0
 31
+R7
+R11
 R8
+!i113 1
 R9
 R10
-!i113 1
-R11
-R12
 vmkr_instr_mem
 R1
 R2
-R15
+R3
 !i10b 1
-!s100 cI;lk54KJmPSLoazYj]BW2
+!s100 @Cncz7g1M<6W3kzaWeeaW0
 R4
-ImIo8j8Nj=o]WL2jnkRLY_0
+Ih_iCI:VajUzg;:iP=zN1C3
 R5
 S1
 R0
-R6
+w1796068310
 8rtl/mem/mkr_instr_mem.sv
 Frtl/mem/mkr_instr_mem.sv
-!i122 2
-L0 5 28
-R7
+!i122 6
+L0 39 59
+R6
 r1
 !s85 0
 31
+R7
+R11
 R8
+!i113 1
 R9
 R10
-!i113 1
-R11
-R12
 vmkr_lsu
 R1
 R2
-R15
+R3
 !i10b 1
-!s100 hGh^LcPfo?c;n<mWFCC_g1
+!s100 Z3WY3SMR=B?zM5W_@VA]g0
 R4
-ILz7SV]M1;mMJPA=fP_0OW0
+IL?NJoHaaX:CKI]TVVGXW70
 R5
 S1
 R0
-R6
+w1796068272
 8rtl/core/mkr_lsu.sv
 Frtl/core/mkr_lsu.sv
-!i122 2
-L0 1 41
-R7
-r1
-!s85 0
-31
-R8
-R9
-R10
-!i113 1
-R11
-R12
-vmkr_mux2
-R1
-R2
-R15
-!i10b 1
-!s100 lj@kQ^H5W9^O8V1AUi]M_2
-R4
-I`8`?RURPjGh0[IAi]mKBj3
-R5
-S1
-R0
+!i122 6
+L0 32 22
 R6
-8rtl/core/mkr_mux2.sv
-Frtl/core/mkr_mux2.sv
-!i122 2
-L0 4 18
-R7
 r1
 !s85 0
 31
-R8
-R9
-R10
-!i113 1
-R11
-R12
-vmkr_pc_reg
-R1
-R2
-R15
-!i10b 1
-!s100 cEHTiWL2W_KBTmGWQcn@e1
-R4
-IZA8I93jNMk016HQGN=>0T3
-R5
-S1
-R0
-R6
-8rtl/core/mkr_pc_reg.sv
-Frtl/core/mkr_pc_reg.sv
-!i122 2
-L0 6 21
 R7
-r1
-!s85 0
-31
+R11
 R8
+!i113 1
 R9
 R10
-!i113 1
-R11
-R12
 Xmkr_pipe_pkg
 R1
 R2
@@ -489,21 +437,21 @@ I8iJG20R:VOFBlnjgIzz_31
 V8iJG20R:VOFBlnjgIzz_31
 S1
 R0
-R13
+R12
 8rtl/pkg/mkr_pipe_pkg.sv
 Frtl/pkg/mkr_pipe_pkg.sv
-!i122 2
-R14
-R7
+!i122 6
+R13
+R6
 r1
 !s85 0
 31
+R7
+R11
 R8
+!i113 1
 R9
 R10
-!i113 1
-R11
-R12
 Xmkr_pkg
 R1
 R3
@@ -514,421 +462,95 @@ IA]KKFJCTYHERb8NPBPVz:0
 VA]KKFJCTYHERb8NPBPVz:0
 S1
 R0
-R13
+R12
 8rtl/pkg/mkr_pkg.sv
 Frtl/pkg/mkr_pkg.sv
-!i122 2
-R14
-R7
+!i122 6
+R13
+R6
 r1
 !s85 0
 31
+R7
+R11
 R8
+!i113 1
 R9
 R10
-!i113 1
-R11
-R12
 vmkr_regfile
-R1
-DXx4 work 7 mkr_pkg 0 22 MkeKa=GzB9aSX]=WhGnZU1
-!s110 1795794129
-!i10b 1
-!s100 5ldFo_i1AdH??52PQi_EE1
-R4
-IkSlDg^j4PlA:GkH3A?iZ>1
-R5
-S1
-R0
-w1795794119
-8rtl/core/mkr_regfile.sv
-Frtl/core/mkr_regfile.sv
-!i122 1
-L0 3 35
-R7
-r1
-!s85 0
-31
-!s108 1795794129.000000
-R9
-!s90 -work|work|-sv|rtl/pkg/mkr_pkg.sv|rtl/pkg/mkr_csr_pkg.sv|rtl/pkg/mkr_uart_pkg.sv|rtl/pkg/mkr_pipe_pkg.sv|rtl/core/mkr_alu.sv|rtl/core/mkr_branch_comp.sv|rtl/core/mkr_control_unit.sv|rtl/core/mkr_core.sv|rtl/core/mkr_csr_regfile.sv|rtl/core/mkr_datapath.sv|rtl/core/mkr_ex_stage.sv|rtl/core/mkr_forwarding_mux.sv|rtl/core/mkr_hazard_unit.sv|rtl/core/mkr_id_stage.sv|rtl/core/mkr_if_stage.sv|rtl/core/mkr_imm_gen.sv|rtl/core/mkr_lsu.sv|rtl/core/mkr_mux2.sv|rtl/core/mkr_pc_reg.sv|rtl/core/mkr_regfile.sv|rtl/core/mkr_wb_stage.sv|rtl/mem/mkr_data_mem.sv|rtl/mem/mkr_instr_mem.sv|rtl/periph/uart/mkr_uart_baud_gen.sv|rtl/periph/uart/mkr_uart_bit_counter.sv|rtl/periph/uart/mkr_uart_piso.sv|rtl/periph/uart/mkr_uart_regs.sv|rtl/periph/uart/mkr_uart_rx_ctrl.sv|rtl/periph/uart/mkr_uart_rx_dp.sv|rtl/periph/uart/mkr_uart_sample_counter.sv|rtl/periph/uart/mkr_uart_sipo.sv|rtl/periph/uart/mkr_uart_top.sv|rtl/periph/uart/mkr_uart_tx_counter.sv|rtl/periph/uart/mkr_uart_tx_ctrl.sv|rtl/periph/uart/mkr_uart_tx_dp.sv|rtl/periph/uart/mkr_uart_tx_mux.sv|dv/tb/tb_mkr_core.sv|
-!i113 1
-o-work work -sv
-R12
-vmkr_uart_baud_gen
-R1
-R15
-!i10b 1
-!s100 [eCeb0ie8db9EGzOlj0i02
-R4
-I5cQjYh;P;?d3QlLhW?zQ33
-R5
-S1
-R0
-R6
-8rtl/periph/uart/mkr_uart_baud_gen.sv
-Frtl/periph/uart/mkr_uart_baud_gen.sv
-!i122 2
-L0 21 91
-R7
-r1
-!s85 0
-31
-R8
-R9
-R10
-!i113 1
-R11
-R12
-vmkr_uart_bit_counter
-R1
-R15
-!i10b 1
-!s100 GiHRV_:cRm>3_Y6JmhQ?T3
-R4
-IJIzkfa6SPf1e?[lzWXQ;>1
-R5
-S1
-R0
-R6
-8rtl/periph/uart/mkr_uart_bit_counter.sv
-Frtl/periph/uart/mkr_uart_bit_counter.sv
-!i122 2
-Z16 L0 1 29
-R7
-r1
-!s85 0
-31
-R8
-R9
-R10
-!i113 1
-R11
-R12
-vmkr_uart_piso
-R1
-R15
-!i10b 1
-!s100 Ml?4B2C5NM1K[KPn^kZG03
-R4
-I2aI`c;OTJ0DZ^;4RAC6JW3
-R5
-S1
-R0
-Z17 w1795363664
-8rtl/periph/uart/mkr_uart_piso.sv
-Frtl/periph/uart/mkr_uart_piso.sv
-!i122 2
-L0 3 33
-R7
-r1
-!s85 0
-31
-R8
-R9
-R10
-!i113 1
-R11
-R12
-Xmkr_uart_pkg
 R1
 R2
 R3
 !i10b 1
-!s100 aa?HodGi6O97BT:gLa49@0
+!s100 ccBTJj5Fz45U2b>Kj>dB50
 R4
-I]=0=KFLg:lBQJBIgQQLYB0
-V]=0=KFLg:lBQJBIgQQLYB0
-S1
-R0
-R13
-8rtl/pkg/mkr_uart_pkg.sv
-Frtl/pkg/mkr_uart_pkg.sv
-!i122 2
-R14
-R7
-r1
-!s85 0
-31
-R8
-R9
-R10
-!i113 1
-R11
-R12
-vmkr_uart_rx_ctrl
-R1
-R15
-!i10b 1
-!s100 fiHLGi4jaKCfiWnF`MSgA3
-R4
-I>kP<O_5BSA5XnU0<??KlY2
+IEJA6lEih<UYYG@gD;HD?:0
 R5
 S1
 R0
-R17
-8rtl/periph/uart/mkr_uart_rx_ctrl.sv
-Frtl/periph/uart/mkr_uart_rx_ctrl.sv
-!i122 2
-L0 21 81
-R7
+w1796107538
+8rtl/core/mkr_regfile.sv
+Frtl/core/mkr_regfile.sv
+!i122 6
+L0 24 47
+R6
 r1
 !s85 0
 31
-R8
-R9
-R10
-!i113 1
-R11
-R12
-vmkr_uart_rx_dp
-R1
-R15
-!i10b 1
-!s100 Rb`e;EN=MlAWWihJGLE2k0
-R4
-ILPPC1m:EP2Z2NC?6f_:3c0
-R5
-S1
-R0
-R17
-8rtl/periph/uart/mkr_uart_rx_dp.sv
-Frtl/periph/uart/mkr_uart_rx_dp.sv
-!i122 2
-L0 21 33
 R7
-r1
-!s85 0
-31
+R11
 R8
+!i113 1
 R9
 R10
-!i113 1
-R11
-R12
-vmkr_uart_sample_counter
-R1
-R15
-!i10b 1
-!s100 3^oB1dEUPA0f629bfKSJC2
-R4
-IVZZ@8cn=JPbjMlUcE:8kN2
-R5
-S1
-R0
-R17
-8rtl/periph/uart/mkr_uart_sample_counter.sv
-Frtl/periph/uart/mkr_uart_sample_counter.sv
-!i122 2
-L0 1 36
-R7
-r1
-!s85 0
-31
-R8
-R9
-R10
-!i113 1
-R11
-R12
-vmkr_uart_sipo
-R1
-R15
-!i10b 1
-!s100 N<AFOFo[?@izcnjK7ZN^[2
-R4
-IGM1Wlbc3oeK_i?P[_>WEb0
-R5
-S1
-R0
-R17
-8rtl/periph/uart/mkr_uart_sipo.sv
-Frtl/periph/uart/mkr_uart_sipo.sv
-!i122 2
-L0 1 39
-R7
-r1
-!s85 0
-31
-R8
-R9
-R10
-!i113 1
-R11
-R12
-vmkr_uart_top
-R1
-R15
-!i10b 1
-!s100 Q`:3YRcFlILCMG=J5zCN@1
-R4
-I_iHg?NBl7HB`clMMn_WVM1
-R5
-S1
-R0
-R17
-8rtl/periph/uart/mkr_uart_top.sv
-Frtl/periph/uart/mkr_uart_top.sv
-!i122 2
-L0 1 58
-R7
-r1
-!s85 0
-31
-R8
-R9
-R10
-!i113 1
-R11
-R12
-vmkr_uart_tx_counter
-R1
-R15
-!i10b 1
-!s100 5[nUll6U0bnTW0z5PloU:3
-R4
-IVQf;PZ[]gG:KfH0AN?Q`W3
-R5
-S1
-R0
-R17
-8rtl/periph/uart/mkr_uart_tx_counter.sv
-Frtl/periph/uart/mkr_uart_tx_counter.sv
-!i122 2
-L0 5 29
-R7
-r1
-!s85 0
-31
-R8
-R9
-R10
-!i113 1
-R11
-R12
-vmkr_uart_tx_ctrl
-R1
-R15
-!i10b 1
-!s100 TNP1Ga@KGjii2TZ^9S>NE3
-R4
-ITVbY]`fzi19g]GMEhIcd10
-R5
-S1
-R0
-R17
-8rtl/periph/uart/mkr_uart_tx_ctrl.sv
-Frtl/periph/uart/mkr_uart_tx_ctrl.sv
-!i122 2
-L0 1 61
-R7
-r1
-!s85 0
-31
-R8
-R9
-R10
-!i113 1
-R11
-R12
-vmkr_uart_tx_dp
-R1
-R15
-!i10b 1
-!s100 B]Pb1T_R?W:VARZkDoalH0
-R4
-IeFRgklB<E56Qed7NAJaRW0
-R5
-S1
-R0
-R17
-8rtl/periph/uart/mkr_uart_tx_dp.sv
-Frtl/periph/uart/mkr_uart_tx_dp.sv
-!i122 2
-R16
-R7
-r1
-!s85 0
-31
-R8
-R9
-R10
-!i113 1
-R11
-R12
-vmkr_uart_tx_mux
-R1
-R15
-!i10b 1
-!s100 I0:_5eMINk`WaTW]Q434P1
-R4
-IPcT@h;:<QIa`HC?gMMglZ2
-R5
-S1
-R0
-R17
-8rtl/periph/uart/mkr_uart_tx_mux.sv
-Frtl/periph/uart/mkr_uart_tx_mux.sv
-!i122 2
-L0 5 15
-R7
-r1
-!s85 0
-31
-R8
-R9
-R10
-!i113 1
-R11
-R12
 vmkr_wb_stage
 R1
 R2
-R15
+R3
 !i10b 1
-!s100 0gb^YSIA:6QO2X2Ei[3>d1
+!s100 jRA1Fk@V0<E]S<NKj67Wc1
 R4
-IPlTg@58]h:bRRQgS<9N=h1
+I0;[5`j71glW4TTo<2Q2D41
 R5
 S1
 R0
-R6
+w1796068289
 8rtl/core/mkr_wb_stage.sv
 Frtl/core/mkr_wb_stage.sv
-!i122 2
-L0 21 17
-R7
+!i122 6
+L0 40 38
+R6
 r1
 !s85 0
 31
+R7
+R11
 R8
+!i113 1
 R9
 R10
-!i113 1
-R11
-R12
 vtb_mkr_core
 R1
-R15
+R3
 !i10b 1
-!s100 K3QP`M[_N<F7S41RdQ39l0
+!s100 5Uk@Tc7Cie:9E]P@`C9d22
 R4
-I]65Sb0Hjkd>^Yl4OVE4AO1
+Iki45TSnV0U;E>=iNQ:5Co1
 R5
 S1
 R0
-R17
+w1796107463
 8dv/tb/tb_mkr_core.sv
 Fdv/tb/tb_mkr_core.sv
-!i122 2
-L0 23 25
-R7
+!i122 6
+L0 19 97
+R6
 r1
 !s85 0
 31
+R7
+R11
 R8
+!i113 1
 R9
 R10
-!i113 1
-R11
-R12

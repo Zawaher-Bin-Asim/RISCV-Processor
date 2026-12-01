@@ -25,11 +25,11 @@ module mkr_regfile
     import mkr_pkg::*;
 (
     // Clock and reset
-    input  reg                  clk_i,
-    input  bit                  rst_ni,
+    input  logic                clk_i,
+    input  logic                rst_ni,
 
     // Write control and data
-    input  bit                  wr_en_i,
+    input  logic                wr_en_i,
     input  logic [width-1:0]    data_in_i,
 
     // Register addresses

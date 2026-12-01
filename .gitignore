@@ -9,3 +9,4 @@ xsim.dir/
 *.pb
 __pycache__/
 build/
+work/

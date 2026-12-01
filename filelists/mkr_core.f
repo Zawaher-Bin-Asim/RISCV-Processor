@@ -1,7 +1,6 @@
 # RTL file list, dependency order (packages first)
 rtl/pkg/mkr_pkg.sv
 rtl/pkg/mkr_csr_pkg.sv
-rtl/pkg/mkr_uart_pkg.sv
 rtl/pkg/mkr_pipe_pkg.sv
 rtl/core/mkr_alu.sv
 rtl/core/mkr_branch_comp.sv
@@ -16,22 +15,7 @@ rtl/core/mkr_id_stage.sv
 rtl/core/mkr_if_stage.sv
 rtl/core/mkr_imm_gen.sv
 rtl/core/mkr_lsu.sv
-rtl/core/mkr_mux2.sv
-rtl/core/mkr_pc_reg.sv
 rtl/core/mkr_regfile.sv
 rtl/core/mkr_wb_stage.sv
 rtl/mem/mkr_data_mem.sv
 rtl/mem/mkr_instr_mem.sv
-rtl/periph/uart/mkr_uart_baud_gen.sv
-rtl/periph/uart/mkr_uart_bit_counter.sv
-rtl/periph/uart/mkr_uart_piso.sv
-rtl/periph/uart/mkr_uart_regs.sv
-rtl/periph/uart/mkr_uart_rx_ctrl.sv
-rtl/periph/uart/mkr_uart_rx_dp.sv
-rtl/periph/uart/mkr_uart_sample_counter.sv
-rtl/periph/uart/mkr_uart_sipo.sv
-rtl/periph/uart/mkr_uart_top.sv
-rtl/periph/uart/mkr_uart_tx_counter.sv
-rtl/periph/uart/mkr_uart_tx_ctrl.sv
-rtl/periph/uart/mkr_uart_tx_dp.sv
-rtl/periph/uart/mkr_uart_tx_mux.sv

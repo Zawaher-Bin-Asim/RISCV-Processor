@@ -1,47 +1,115 @@
 `timescale 1ns / 1ps
-//////////////////////////////////////////////////////////////////////////////////
-// Company: 
-// Engineer: 
-// 
-// Create Date: 02/19/2024 02:32:10 AM
-// Design Name: 
-// Module Name: sc_tb
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
-// Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
-// 
-//////////////////////////////////////////////////////////////////////////////////
 
 
-module tb_mkr_core();
-    reg  clk, reset;
-    logic enable_f,enable_pc;
-    logic [31:0] alu_out;
-	logic [31:0]fetch_instruction;
-	logic [31:0]clk_rate;
-	logic uart_out;
-	logic transmission_interrupt,receiving_interrupt;
-	
-	mkr_core PIP(.clk_i(clk),.clk_rate_i(clk_rate),.rst_ni(reset),.enable_f_i(enable_f),.enable_pc_i(enable_pc),.alu_out_o(alu_out),
-	            .fetch_instruction_o(fetch_instruction),.uart_out_o(uart_out),.receiving_interrupt_o(receiving_interrupt),.transmission_interrupt_o(transmission_interrupt));
-	initial begin
-		clk = 1;
-		forever #5 clk = ~clk;
-	end
-	
-	initial begin
-		reset = 0;clk_rate = 32'd16000000;
-		@(posedge clk);
-		reset = 1;enable_f = 1;enable_pc = 1;
-	    repeat(12) @(posedge clk);
-		
-		$stop;
-	end
+// =============================================================
+// RISC-V Processor Core Testbench
+// =============================================================
+// Responsibilities:
+//   1. Generate the processor clock.
+//   2. Apply and release the active-low reset.
+//   3. Enable instruction fetching and PC updates.
+//   4. Provide machine-level interrupt inputs.
+//   5. Monitor basic processor outputs.
+//
+// DUT:
+//   - mkr_core : RISC-V processor core.
+//
+// =============================================================
+
+module tb_mkr_core;
+
+    // ---------------------------------------------------------
+    // Testbench Signals
+    // ---------------------------------------------------------
+
+    logic clk_i;
+    logic rst_ni;
+
+    logic enable_f_i;
+    logic enable_pc_i;
+
+    // Machine-level interrupt inputs
+    logic irq_software_i;
+    logic irq_timer_i;
+    logic irq_external_i;
+
+    // Processor outputs
+    logic [31:0] alu_out_o;
+    logic [31:0] fetch_instruction_o;
+
+
+    // ---------------------------------------------------------
+    // Device Under Test (DUT)
+    // ---------------------------------------------------------
+
+    mkr_core DUT
+    (
+        // Clock and reset
+        .clk_i                  (clk_i),
+        .rst_ni                 (rst_ni),
+
+        // Pipeline enables
+        .enable_f_i             (enable_f_i),
+        .enable_pc_i            (enable_pc_i),
+
+        // Machine-level interrupts
+        .irq_software_i         (irq_software_i),
+        .irq_timer_i            (irq_timer_i),
+        .irq_external_i         (irq_external_i),
+
+        // Processor outputs
+        .alu_out_o              (alu_out_o),
+        .fetch_instruction_o    (fetch_instruction_o)
+    );
+
+
+    // ---------------------------------------------------------
+    // Clock Generation
+    // ---------------------------------------------------------
+    // Generate a 10 ns clock period (100 MHz).
+
+    initial begin
+        clk_i = 1'b0;
+        forever #5 clk_i = ~clk_i;
+    end
+
+
+    // ---------------------------------------------------------
+    // Reset and Initialization
+    // ---------------------------------------------------------
+    // Apply active-low reset and initialize all control inputs.
+
+    initial begin
+
+        rst_ni         = 1'b0;
+
+        enable_f_i     = 1'b0;
+        enable_pc_i    = 1'b0;
+
+        irq_software_i = 1'b0;
+        irq_timer_i    = 1'b0;
+        irq_external_i = 1'b0;
+
+
+        // Hold reset for two clock cycles
+        repeat (2) @(posedge clk_i);
+
+
+        // Release reset on the falling edge
+        @(negedge clk_i);
+
+        rst_ni      = 1'b1;
+        enable_f_i  = 1'b1;
+        enable_pc_i = 1'b1;
+
+
+        // Allow the processor to execute instructions
+        repeat (12) @(posedge clk_i);
+
+
+        // End simulation
+        $finish;
+
+    end
+
 endmodule

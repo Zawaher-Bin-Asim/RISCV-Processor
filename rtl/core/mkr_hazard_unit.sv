@@ -50,8 +50,8 @@ module mkr_hazard_unit
     input  logic [width_alu:0]    rd_w_i,
 
     // Register write enables for memory and write-back stages
-    input  logic                  reg_wr_hm_i,
-    input  logic                  reg_wr_hw_i,
+    input  logic                  reg_wr_mem_i,
+    input  logic                  reg_wr_wb_i,
 
     // Source registers in decode stage
     input  logic [width_alu:0]    rs1_d_i,
@@ -123,7 +123,7 @@ module mkr_hazard_unit
 
         if ((rs1_e_i == rd_m_i) &&
             (rd_m_i != '0) &&
-            reg_wr_hm_i) begin
+            reg_wr_mem_i) begin
 
             // Forward from memory stage
             forward_a_o = 2'b10;
@@ -131,7 +131,7 @@ module mkr_hazard_unit
         end
         else if ((rs1_e_i == rd_w_i) &&
                  (rd_w_i != '0) &&
-                 reg_wr_hw_i) begin
+                 reg_wr_wb_i) begin
 
             // Forward from write-back stage
             forward_a_o = 2'b01;
@@ -162,7 +162,7 @@ module mkr_hazard_unit
 
         if ((rs2_e_i == rd_m_i) &&
             (rd_m_i != '0) &&
-            reg_wr_hm_i) begin
+            reg_wr_mem_i) begin
 
             // Forward from memory stage
             forward_b_o = 2'b10;
@@ -170,7 +170,7 @@ module mkr_hazard_unit
         end
         else if ((rs2_e_i == rd_w_i) &&
                  (rd_w_i != '0) &&
-                 reg_wr_hw_i) begin
+                 reg_wr_wb_i) begin
 
             // Forward from write-back stage
             forward_b_o = 2'b01;

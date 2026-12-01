@@ -56,7 +56,7 @@ module mkr_branch_comp
     logic       cmp_not_zero;
     logic       cmp_overflow;
 
-    logic [31:0] cmp_neg;
+    logic        cmp_neg;
     logic [32:0] cmp_output;
 
 
